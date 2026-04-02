@@ -1,0 +1,16 @@
+SET NOCOUNT ON;
+
+DECLARE @StartTime DATETIME2 = SYSDATETIME();
+DECLARE @i INT = 0;
+
+WHILE @i < 1000
+BEGIN
+    EXEC YourStoredProcedure @Param1 = 1;
+    SET @i += 1;
+END
+
+DECLARE @EndTime DATETIME2 = SYSDATETIME();
+
+SELECT 
+    DATEDIFF(MILLISECOND, @StartTime, @EndTime) AS TotalTimeMs,
+    DATEDIFF(MILLISECOND, @StartTime, @EndTime) / 1000.0 AS TotalTimeSeconds;
